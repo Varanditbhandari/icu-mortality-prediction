@@ -48,3 +48,4 @@ shap==0.49.1
 tqdm==4.68.2
 requests==2.34.2
 urllib3==2.7.0
+pyarrow==16.1.0
