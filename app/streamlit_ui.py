@@ -25,7 +25,11 @@ st.set_page_config(
 if 'assets_verified' not in st.session_state:
     with st.spinner("🔄 Handshaking with local production inference nodes..."):
         try:
-            check = requests.get("http://127.0.0.1:8000/docs", timeout=2.0)
+            check = requests.get(
+    "https://icu-mortality-prediction-0acu.onrender.com/health",
+    timeout=120
+)
+            check.raise_for_status()
             st.session_state['assets_verified'] = True
             st.toast("✅ Inference Server Sync Operational!", icon="🏥")
         except Exception as e:
@@ -105,7 +109,7 @@ with left_col:
     if st.button("Run Risk Scoring Evaluation", use_container_width=True):
         with st.spinner("Analyzing patient telemetry and vital trajectories..."):
             try:
-                response = requests.post("http://127.0.0.1:8000/predict", json=api_payload)
+                response = requests.post("https://icu-mortality-prediction-0acu.onrender.com/predict", json=api_payload)
                 if response.status_code == 200:
                     result = response.json()
                     prob = result["Mortality_Risk_Probability"]
